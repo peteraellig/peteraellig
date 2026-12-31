@@ -1,4 +1,5 @@
 """Build the profile from public repositories. Add curated entries in GROUPS."""
+from html import escape
 import json
 import re
 import subprocess
@@ -8,35 +9,35 @@ OWNER = "peteraellig"
 BASE = f"https://github.com/{OWNER}"
 GROUPS = {
     "Video playback and monitoring": [
-        ("FastVideo Media Player", "Play UHD cues and playlists over OMT, NDI, HDMI or SDI with up to 16 audio channels.", "fast-video-player", "fast-video-player-macos"),
-        ("FastVideo OMT Player", "Monitor live OMT and NDI feeds with audio meters, automatic reconnection and HTTP control.", "OMT-NDI-Player", "OMT-NDI-Player-macos"),
-        ("FastVideo OMT LANshare", "Watch OMT and NDI feeds in a browser on a phone, tablet or computer over the local network.", "fastvideo-OMT-LANshare", "fastvideo-OMT-LANshare-macos"),
+        ("FastVideo Media Player", "Play UHD playlists over OMT, NDI, HDMI or SDI with up to 16 audio channels.", "fast-video-player", "fast-video-player-macos"),
+        ("FastVideo OMT Player", "Monitor OMT and NDI feeds with audio meters, auto-reconnect and HTTP control.", "OMT-NDI-Player", "OMT-NDI-Player-macos"),
+        ("FastVideo OMT LANshare", "Watch local OMT and NDI feeds in a browser on any device.", "fastvideo-OMT-LANshare", "fastvideo-OMT-LANshare-macos"),
     ],
     "SRT streaming and remote production": [
-        ("SRT Sender", "Send up to four SDI, NDI or OMT feeds from a venue and receive a return feed.", "fastvideo-srt-sender", "srt-bridge-macos"),
-        ("SRT Bridge", "Route SRT streams between sites and carry tally, talkback and PTZ control.", "srt-bridge", "srt-bridge-macos"),
-        ("SRT Receiver", "Decode up to four feeds, send return video and control remote PTZ cameras.", "fastvideo-srt-receiver", "srt-bridge-macos"),
-        ("FastVideo Tally", "Send program and preview tally signals to camera displays and phones over the internet.", "fastvideo-tally", "fastvideo-tally"),
+        ("SRT Sender", "Send up to four SDI, NDI or OMT feeds and receive a return feed.", "fastvideo-srt-sender", "srt-bridge-macos"),
+        ("SRT Bridge", "Route SRT streams, tally, talkback and PTZ commands between sites.", "srt-bridge", "srt-bridge-macos"),
+        ("SRT Receiver", "Decode four feeds, send return video and control remote PTZ cameras.", "fastvideo-srt-receiver", "srt-bridge-macos"),
+        ("FastVideo Tally", "Show program and preview tally on camera displays and phones.", "fastvideo-tally", "fastvideo-tally"),
     ],
     "Video conversion and gateways": [
-        ("FastVideo WHIP Bridge", "Send OMT, NDI or SDI to WHIP and SRT, or receive WHIP and WHEP for local output.", "FastVideoBridge"),
+        ("FastVideo WHIP Bridge", "Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.", "FastVideoBridge"),
         ("SDI Converter 2", "Convert multiple channels between Blackmagic SDI, OMT and NDI.", "SDI_converter2"),
-        ("SDI Converter", "Convert SDI to OMT or NDI and return OMT to SDI simultaneously.", "sdi_converter"),
-        ("SDI2OMD Converter", "Route DeckLink SDI to OMT with stereo or mono audio routing.", "SDI2OMD-CONVERTER"),
+        ("SDI Converter", "Convert SDI to OMT or NDI and OMT back to SDI simultaneously.", "sdi_converter"),
+        ("SDI2OMD Converter", "Convert DeckLink SDI to OMT with stereo or mono audio routing.", "SDI2OMD-CONVERTER"),
     ],
     "vMix control": [
-        ("vMix Control", "Explore HTTP and TCP control of the vMix API with VB.NET examples.", "vMix-Control"),
-        ("vMixGPIO", "Trigger vMix commands from physical buttons using Numato USB GPIO hardware.", "vMixGPIO"),
+        ("vMix Control", "Control vMix via HTTP and TCP with VB.NET examples.", "vMix-Control"),
+        ("vMixGPIO", "Trigger vMix commands with Numato USB GPIO buttons.", "vMixGPIO"),
     ],
     "Sports and scoreboards": [
-        ("Beach Volleyball Scorer", "Track live beach volleyball scores and update vMix graphics.", "Beachvolleyball"),
-        ("SoccerClock", "Run a match clock and scoreboard with vMix graphics and JSON output.", "SoccerClock"),
-        ("Tennis26", "Score tennis matches and share live data with vMix, commentators and JSON clients.", "Tennis26"),
+        ("Beach Volleyball Scorer", "Score beach volleyball matches and update live vMix graphics.", "Beachvolleyball"),
+        ("SoccerClock", "Run a match clock and scoreboard with vMix and JSON output.", "SoccerClock"),
+        ("Tennis26", "Share live tennis scores with vMix, commentators and JSON clients.", "Tennis26"),
     ],
     "Presentations and events": [
-        ("Tele-Prompter", "Prompt from Word documents in English or German with Stream Deck and ShuttleXpress controls.", "Tele-Prompter"),
-        ("Venue-Alert EvacScreen", "Display presentations and event alerts in a Firefox kiosk with Stream Deck controls.", "Venue-Alert-EvacScreen"),
-        ("Speech Timer", "Manage presentation time from a browser using a Windows PC or Raspberry Pi.", "speechtimer", None, "Raspberry Pi"),
+        ("Tele-Prompter", "Prompt from Word files with Stream Deck or ShuttleXpress controls.", "Tele-Prompter"),
+        ("Venue-Alert EvacScreen", "Display presentations and event alerts in a Firefox kiosk.", "Venue-Alert-EvacScreen"),
+        ("Speech Timer", "Manage speaking time from a browser.", "speechtimer", None, "Raspberry Pi"),
     ],
 }
 
@@ -56,37 +57,38 @@ def public_repos():
     return repos
 
 
-def escape(value):
-    return re.sub(r"([\\|`*_<>{}\[\]~])", r"\\\1", " ".join(value.split()))
-
-
 def render(repos):
     lines = ["# Peter Aellig", "",
-             "I build tools for live video production, remote contribution, sports graphics and events.", "",
-             "Choose a platform to open the project and find downloads, setup instructions and source code where available.", ""]
+             "I build tools for live video, sports graphics and events. Choose a platform for downloads and documentation.",
+             "", "<table>"]
     covered = set()
     for title, entries in GROUPS.items():
         rows = []
-        for title_app, description, windows, *extra in entries:
-            mac = extra[0] if extra else None
+        for app, description, windows, *extra in entries:
+            platforms = [("Windows", windows)]
+            if extra and extra[0]:
+                platforms.append(("macOS", extra[0]))
+            if len(extra) > 1:
+                platforms.append((extra[1], windows))
             links = []
-            for label, name in [("Windows", windows), ("macOS", mac)]:
+            for label, name in platforms:
                 if name in repos:
                     covered.add(name)
-                    links.append(f"[{label}]({BASE}/{name})")
-            if len(extra) > 1 and windows in repos:
-                links.append(f"[{extra[1]}]({BASE}/{windows})")
+                    links.append(f'<a href="{BASE}/{name}">{escape(label)}</a>')
             if links:
-                rows.append(f"| **{title_app}** | {description} | {' <br> '.join(links)} |")
+                rows.append(f'<tr><td width="23%"><strong>{escape(app)}</strong></td>'
+                            f'<td>{escape(description)}</td><td>{"<br>".join(links)}</td></tr>')
         if rows:
-            lines += [f"## {title}", "", "| Application | Description | Platform |",
-                      "| --- | --- | --- |", *rows, ""]
+            lines += [f'<tr><th colspan="2" align="left">{escape(title)}</th>'
+                      '<th>Platform</th></tr>', *rows]
     others = sorted(repos.keys() - covered, key=str.casefold)
     if others:
-        lines += ["## More projects", "", "| Repository | Description |", "| --- | --- |"]
+        lines.append('<tr><th colspan="2" align="left">More projects</th><th>Link</th></tr>')
         for name in others:
-            lines.append(f"| [{escape(name)}]({BASE}/{name}) | {escape(repos[name])} |")
-        lines.append("")
+            description = escape(" ".join(repos[name].split()))
+            lines.append(f'<tr><td><strong>{escape(name)}</strong></td><td>{description}</td>'
+                         f'<td><a href="{BASE}/{name}">Repository</a></td></tr>')
+    lines += ["</table>", ""]
     lines += [f"[All {len(repos)} project repositories]({BASE}?tab=repositories) &middot; "
               f"[Directory source]({BASE}/{OWNER}/blob/main/profile_readme.py)", ""]
     return "\n".join(lines)

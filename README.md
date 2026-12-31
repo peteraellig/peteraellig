@@ -1,6 +1,10 @@
-# Peter Aellig
+# Free tools for live video, sports graphics and events
 
-I build tools for live video, sports graphics and events. Choose a platform for downloads and documentation.
+**All my programs are free to use. No subscriptions. No hidden costs.**
+
+I provide installers for most programs and publish the source code for nearly all of them. Choose your platform below for downloads and setup instructions.
+
+Two projects are available as downloads only: [FastVideo Tally](https://github.com/peteraellig/fastvideo-tally) and [the SRT apps for macOS](https://github.com/peteraellig/srt-bridge-macos). For security reasons, I keep the code that handles sign-in to the Tally server private. The Tally server is also free to use.
 
 <table width="100%">
 <thead><tr><th colspan="2" width="1600" align="left"><h3>Video playback and monitoring</h3></th><th width="12%">Platform</th></tr></thead>

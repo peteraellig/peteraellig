@@ -57,10 +57,16 @@ def public_repos():
     return repos
 
 
+def section(title, column, rows):
+    return ["<table>", f'<thead><tr><th colspan="2" align="left">{escape(title)}</th>'
+            f'<th width="12%">{column}</th></tr></thead>', "<tbody>", *rows,
+            "</tbody></table>", ""]
+
+
 def render(repos):
     lines = ["# Peter Aellig", "",
              "I build tools for live video, sports graphics and events. Choose a platform for downloads and documentation.",
-             "", "<table>"]
+             ""]
     covered = set()
     for title, entries in GROUPS.items():
         rows = []
@@ -77,18 +83,17 @@ def render(repos):
                     links.append(f'<a href="{BASE}/{name}">{escape(label)}</a>')
             if links:
                 rows.append(f'<tr><td width="23%"><strong>{escape(app)}</strong></td>'
-                            f'<td>{escape(description)}</td><td>{"<br>".join(links)}</td></tr>')
+                            f'<td width="65%">{escape(description)}</td><td>{"<br>".join(links)}</td></tr>')
         if rows:
-            lines += [f'<tr><th colspan="2" align="left">{escape(title)}</th>'
-                      '<th>Platform</th></tr>', *rows]
+            lines += section(title, "Platform", rows)
     others = sorted(repos.keys() - covered, key=str.casefold)
     if others:
-        lines.append('<tr><th colspan="2" align="left">More projects</th><th>Link</th></tr>')
+        rows = []
         for name in others:
             description = escape(" ".join(repos[name].split()))
-            lines.append(f'<tr><td><strong>{escape(name)}</strong></td><td>{description}</td>'
+            rows.append(f'<tr><td width="23%"><strong>{escape(name)}</strong></td><td width="65%">{description}</td>'
                          f'<td><a href="{BASE}/{name}">Repository</a></td></tr>')
-    lines += ["</table>", ""]
+        lines += section("More projects", "Link", rows)
     lines += [f"[All {len(repos)} project repositories]({BASE}?tab=repositories) &middot; "
               f"[Directory source]({BASE}/{OWNER}/blob/main/profile_readme.py)", ""]
     return "\n".join(lines)

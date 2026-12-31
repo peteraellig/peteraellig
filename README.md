@@ -3,7 +3,7 @@
 I build tools for live video, sports graphics and events. Choose a platform for downloads and documentation.
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>Video playback and monitoring</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>Video playback and monitoring</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>FastVideo Media Player</strong></td><td width="63%">Play UHD playlists over OMT, NDI, HDMI or SDI with up to 16 audio channels.</td><td><a href="https://github.com/peteraellig/fast-video-player">Windows</a><br><a href="https://github.com/peteraellig/fast-video-player-macos">macOS</a></td></tr>
 <tr><td width="25%"><strong>FastVideo OMT Player</strong></td><td width="63%">Monitor OMT and NDI feeds with audio meters, auto-reconnect and HTTP control.</td><td><a href="https://github.com/peteraellig/OMT-NDI-Player">Windows</a><br><a href="https://github.com/peteraellig/OMT-NDI-Player-macos">macOS</a></td></tr>
@@ -11,7 +11,7 @@ I build tools for live video, sports graphics and events. Choose a platform for 
 </tbody></table>
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>SRT streaming and remote production</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>SRT streaming and remote production</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>SRT Sender</strong></td><td width="63%">Send up to four SDI, NDI or OMT feeds and receive a return feed.</td><td><a href="https://github.com/peteraellig/fastvideo-srt-sender">Windows</a><br><a href="https://github.com/peteraellig/srt-bridge-macos">macOS</a></td></tr>
 <tr><td width="25%"><strong>SRT Bridge</strong></td><td width="63%">Route SRT streams, tally, talkback and PTZ commands between sites.</td><td><a href="https://github.com/peteraellig/srt-bridge">Windows</a><br><a href="https://github.com/peteraellig/srt-bridge-macos">macOS</a></td></tr>
@@ -20,7 +20,7 @@ I build tools for live video, sports graphics and events. Choose a platform for 
 </tbody></table>
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>Video conversion and gateways</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>Video conversion and gateways</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>FastVideo WHIP Bridge</strong></td><td width="63%">Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.</td><td><a href="https://github.com/peteraellig/FastVideoBridge">Windows</a></td></tr>
 <tr><td width="25%"><strong>SDI Converter 2</strong></td><td width="63%">Convert multiple channels between Blackmagic SDI, OMT and NDI.</td><td><a href="https://github.com/peteraellig/SDI_converter2">Windows</a></td></tr>
@@ -29,14 +29,14 @@ I build tools for live video, sports graphics and events. Choose a platform for 
 </tbody></table>
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>vMix control</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>vMix control</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>vMix Control</strong></td><td width="63%">Control vMix via HTTP and TCP with VB.NET examples.</td><td><a href="https://github.com/peteraellig/vMix-Control">Windows</a></td></tr>
 <tr><td width="25%"><strong>vMixGPIO</strong></td><td width="63%">Trigger vMix commands with Numato USB GPIO buttons.</td><td><a href="https://github.com/peteraellig/vMixGPIO">Windows</a></td></tr>
 </tbody></table>
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>Sports and scoreboards</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>Sports and scoreboards</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>Beach Volleyball Scorer</strong></td><td width="63%">Score beach volleyball matches and update live vMix graphics.</td><td><a href="https://github.com/peteraellig/Beachvolleyball">Windows</a></td></tr>
 <tr><td width="25%"><strong>SoccerClock</strong></td><td width="63%">Run a match clock and scoreboard with vMix and JSON output.</td><td><a href="https://github.com/peteraellig/SoccerClock">Windows</a></td></tr>
@@ -44,7 +44,7 @@ I build tools for live video, sports graphics and events. Choose a platform for 
 </tbody></table>
 
 <table width="100%">
-<thead><tr><th colspan="2" align="left"><h3>Presentations and events</h3></th><th width="12%">Platform</th></tr></thead>
+<thead><tr><th colspan="2" width="1600" align="left"><h3>Presentations and events</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>Tele-Prompter</strong></td><td width="63%">Prompt from Word files with Stream Deck or ShuttleXpress controls.</td><td><a href="https://github.com/peteraellig/Tele-Prompter">Windows</a></td></tr>
 <tr><td width="25%"><strong>Venue-Alert EvacScreen</strong></td><td width="63%">Display presentations and event alerts in a Firefox kiosk.</td><td><a href="https://github.com/peteraellig/Venue-Alert-EvacScreen">Windows</a></td></tr>

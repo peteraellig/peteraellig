@@ -58,7 +58,7 @@ def public_repos():
 
 
 def section(title, column, rows):
-    return ['<table width="100%">', f'<thead><tr><th colspan="2" align="left"><h3>{escape(title)}</h3></th>'
+    return ['<table width="100%">', f'<thead><tr><th colspan="2" width="1600" align="left"><h3>{escape(title)}</h3></th>'
             f'<th width="12%">{column}</th></tr></thead>', "<tbody>", *rows,
             "</tbody></table>", ""]
 

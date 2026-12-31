@@ -72,10 +72,7 @@ def render(repos):
         "I provide installers for most programs and publish the source code for nearly all of them. "
         "Choose your platform below for downloads and setup instructions.",
         "",
-        "Two projects are available as downloads only: "
-        "[FastVideo Tally](https://github.com/peteraellig/fastvideo-tally) and "
-        "[the SRT apps for macOS](https://github.com/peteraellig/srt-bridge-macos). "
-        "For security reasons, I keep the code that handles sign-in to the Tally server private. "
+        "[FastVideo Tally](https://github.com/peteraellig/fastvideo-tally) is available as a download only. "
         "The Tally server is also free to use.",
         "",
     ]

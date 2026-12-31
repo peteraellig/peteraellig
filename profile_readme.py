@@ -58,7 +58,7 @@ def public_repos():
 
 
 def section(title, column, rows):
-    return ["<table>", f'<thead><tr><th colspan="2" align="left"><h3>{escape(title)}</h3></th>'
+    return ['<table width="100%">', f'<thead><tr><th colspan="2" align="left"><h3>{escape(title)}</h3></th>'
             f'<th width="12%">{column}</th></tr></thead>', "<tbody>", *rows,
             "</tbody></table>", ""]
 
@@ -82,8 +82,8 @@ def render(repos):
                     covered.add(name)
                     links.append(f'<a href="{BASE}/{name}">{escape(label)}</a>')
             if links:
-                rows.append(f'<tr><td width="23%"><strong>{escape(app)}</strong></td>'
-                            f'<td width="65%">{escape(description)}</td><td>{"<br>".join(links)}</td></tr>')
+                rows.append(f'<tr><td width="25%"><strong>{escape(app)}</strong></td>'
+                            f'<td width="63%">{escape(description)}</td><td>{"<br>".join(links)}</td></tr>')
         if rows:
             lines += section(title, "Platform", rows)
     others = sorted(repos.keys() - covered, key=str.casefold)
@@ -91,7 +91,7 @@ def render(repos):
         rows = []
         for name in others:
             description = escape(" ".join(repos[name].split()))
-            rows.append(f'<tr><td width="23%"><strong>{escape(name)}</strong></td><td width="65%">{description}</td>'
+            rows.append(f'<tr><td width="25%"><strong>{escape(name)}</strong></td><td width="63%">{description}</td>'
                          f'<td><a href="{BASE}/{name}">Repository</a></td></tr>')
         lines += section("More projects", "Link", rows)
     lines += [f"[All {len(repos)} project repositories]({BASE}?tab=repositories) &middot; "

@@ -21,7 +21,7 @@ GROUPS = {
     ],
     "Video conversion and gateways": [
         ("FastVideo WHIP Bridge", "Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.", "FastVideoBridge"),
-        ("FastVideo SDI-IO-OMT", "Route Blackmagic SDI, OMT and NDI with live previews, audio meters and built-in LANshare for browser viewing.", "fastvideo-SDI-IO-OMT"),
+        ("FastVideo SDI-IO-OMT", "Convert multiple channels between Blackmagic SDI, OMT and NDI with built-in LANshare for browser viewing. Successor to SDI Converter 2.", "fastvideo-SDI-IO-OMT"),
         ("SDI Converter 2", "Convert multiple channels between Blackmagic SDI, OMT and NDI.", "SDI_converter2"),
     ],
     "vMix control": [

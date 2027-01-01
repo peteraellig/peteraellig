@@ -27,7 +27,7 @@ I provide installers for most programs and publish the source code for nearly al
 <thead><tr><th colspan="2" width="1600" align="left"><h3>Video conversion and gateways</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>FastVideo WHIP Bridge</strong></td><td width="63%">Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.</td><td><a href="https://github.com/peteraellig/FastVideoBridge">Windows</a></td></tr>
-<tr><td width="25%"><strong>FastVideo SDI-IO-OMT</strong></td><td width="63%">Route Blackmagic SDI, OMT and NDI with live previews, audio meters and built-in LANshare for browser viewing.</td><td><a href="https://github.com/peteraellig/fastvideo-SDI-IO-OMT">Windows</a></td></tr>
+<tr><td width="25%"><strong>FastVideo SDI-IO-OMT</strong></td><td width="63%">Convert multiple channels between Blackmagic SDI, OMT and NDI with built-in LANshare for browser viewing. Successor to SDI Converter 2.</td><td><a href="https://github.com/peteraellig/fastvideo-SDI-IO-OMT">Windows</a></td></tr>
 <tr><td width="25%"><strong>SDI Converter 2</strong></td><td width="63%">Convert multiple channels between Blackmagic SDI, OMT and NDI.</td><td><a href="https://github.com/peteraellig/SDI_converter2">Windows</a></td></tr>
 </tbody></table>
 

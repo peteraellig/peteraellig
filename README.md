@@ -49,7 +49,7 @@ I provide installers for most programs and publish the source code for nearly al
 <table width="100%">
 <thead><tr><th colspan="2" width="1600" align="left"><h3>Presentations and events</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
-<tr><td width="25%"><strong>Tele-Prompter</strong></td><td width="63%">Prompt from Word files with Stream Deck or ShuttleXpress controls.</td><td><a href="https://github.com/peteraellig/Tele-Prompter">Windows</a></td></tr>
+<tr><td width="25%"><strong>Tele-Prompter</strong></td><td width="63%">An open-source teleprompter for live production. Follow the speaker with smooth scrolling, jump to any cue and track time remaining. Send mirrored text to camera glass or feed the studio over OMT or NDI.</td><td><a href="https://github.com/peteraellig/Tele-Prompter">Windows</a><br><a href="https://github.com/peteraellig/Tele-Prompter-macos">macOS</a></td></tr>
 <tr><td width="25%"><strong>Venue-Alert EvacScreen</strong></td><td width="63%">Display presentations and event alerts in a Firefox kiosk.</td><td><a href="https://github.com/peteraellig/Venue-Alert-EvacScreen">Windows</a></td></tr>
 <tr><td width="25%"><strong>Speech Timer</strong></td><td width="63%">Manage speaking time from a browser.</td><td><a href="https://github.com/peteraellig/speechtimer">Windows</a><br><a href="https://github.com/peteraellig/speechtimer">Raspberry Pi</a></td></tr>
 </tbody></table>

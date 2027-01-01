@@ -21,7 +21,7 @@ GROUPS = {
     ],
     "Video conversion and gateways": [
         ("FastVideo WHIP Bridge", "Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.", "FastVideoBridge"),
-        ("FastVideo SDI-IO-OMT", "Convert multiple channels between Blackmagic SDI, OMT and NDI with built-in LANshare for browser viewing. Successor to SDI Converter 2.", "fastvideo-SDI-IO-OMT"),
+        ("FastVideo SDI-IO-OMT", "Convert multiple channels between Blackmagic SDI, OMT and NDI with built-in LANshare for browser viewing. Successor to SDI Converter 2.", "fastvideo-SDI-IO-OMT", "fastvideo-SDI-IO-OMT-macos"),
         ("SDI Converter 2", "Convert multiple channels between Blackmagic SDI, OMT and NDI.", "SDI_converter2"),
     ],
     "vMix control": [
@@ -34,7 +34,7 @@ GROUPS = {
         ("Tennis26", "Share live tennis scores with vMix, commentators and JSON clients.", "Tennis26"),
     ],
     "Presentations and events": [
-        ("Tele-Prompter", "Prompt from Word files with Stream Deck or ShuttleXpress controls.", "Tele-Prompter"),
+        ("Tele-Prompter", "An open-source teleprompter for live production. Follow the speaker with smooth scrolling, jump to any cue and track time remaining. Send mirrored text to camera glass or feed the studio over OMT or NDI.", "Tele-Prompter", "Tele-Prompter-macos"),
         ("Venue-Alert EvacScreen", "Display presentations and event alerts in a Firefox kiosk.", "Venue-Alert-EvacScreen"),
         ("Speech Timer", "Manage speaking time from a browser.", "speechtimer", None, "Raspberry Pi"),
     ],

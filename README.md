@@ -27,9 +27,8 @@ I provide installers for most programs and publish the source code for nearly al
 <thead><tr><th colspan="2" width="1600" align="left"><h3>Video conversion and gateways</h3></th><th width="12%">Platform</th></tr></thead>
 <tbody>
 <tr><td width="25%"><strong>FastVideo WHIP Bridge</strong></td><td width="63%">Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.</td><td><a href="https://github.com/peteraellig/FastVideoBridge">Windows</a></td></tr>
+<tr><td width="25%"><strong>FastVideo SDI-IO-OMT</strong></td><td width="63%">Route Blackmagic SDI, OMT and NDI with live previews, audio meters and built-in LANshare for browser viewing.</td><td><a href="https://github.com/peteraellig/fastvideo-SDI-IO-OMT">Windows</a></td></tr>
 <tr><td width="25%"><strong>SDI Converter 2</strong></td><td width="63%">Convert multiple channels between Blackmagic SDI, OMT and NDI.</td><td><a href="https://github.com/peteraellig/SDI_converter2">Windows</a></td></tr>
-<tr><td width="25%"><strong>SDI Converter</strong></td><td width="63%">Convert SDI to OMT or NDI and OMT back to SDI simultaneously.</td><td><a href="https://github.com/peteraellig/sdi_converter">Windows</a></td></tr>
-<tr><td width="25%"><strong>SDI2OMD Converter</strong></td><td width="63%">Convert DeckLink SDI to OMT with stereo or mono audio routing.</td><td><a href="https://github.com/peteraellig/SDI2OMD-CONVERTER">Windows</a></td></tr>
 </tbody></table>
 
 <table width="100%">
@@ -55,4 +54,4 @@ I provide installers for most programs and publish the source code for nearly al
 <tr><td width="25%"><strong>Speech Timer</strong></td><td width="63%">Manage speaking time from a browser.</td><td><a href="https://github.com/peteraellig/speechtimer">Windows</a><br><a href="https://github.com/peteraellig/speechtimer">Raspberry Pi</a></td></tr>
 </tbody></table>
 
-[All 23 project repositories](https://github.com/peteraellig?tab=repositories) &middot; [Directory source](https://github.com/peteraellig/peteraellig/blob/main/profile_readme.py)
+[All 24 project repositories](https://github.com/peteraellig?tab=repositories) &middot; [Directory source](https://github.com/peteraellig/peteraellig/blob/main/profile_readme.py)

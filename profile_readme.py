@@ -21,9 +21,8 @@ GROUPS = {
     ],
     "Video conversion and gateways": [
         ("FastVideo WHIP Bridge", "Stream OMT, NDI or SDI via WHIP and SRT, or receive WHIP and WHEP.", "FastVideoBridge"),
+        ("FastVideo SDI-IO-OMT", "Route Blackmagic SDI, OMT and NDI with live previews, audio meters and built-in LANshare for browser viewing.", "fastvideo-SDI-IO-OMT"),
         ("SDI Converter 2", "Convert multiple channels between Blackmagic SDI, OMT and NDI.", "SDI_converter2"),
-        ("SDI Converter", "Convert SDI to OMT or NDI and OMT back to SDI simultaneously.", "sdi_converter"),
-        ("SDI2OMD Converter", "Convert DeckLink SDI to OMT with stereo or mono audio routing.", "SDI2OMD-CONVERTER"),
     ],
     "vMix control": [
         ("vMix Control", "Control vMix via HTTP and TCP with VB.NET examples.", "vMix-Control"),
@@ -76,7 +75,7 @@ def render(repos):
         "The Tally server is also free to use.",
         "",
     ]
-    covered = set()
+    covered = {"sdi_converter", "SDI2OMD-CONVERTER"}  # Discontinued projects stay off the profile.
     for title, entries in GROUPS.items():
         rows = []
         for app, description, windows, *extra in entries:
